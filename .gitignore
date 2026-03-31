@@ -1,0 +1,11 @@
+secrets/
+
+srcs/.env
+
+/home/*/data/
+
+/Ds_Store
+
+*~
+
+*.swp
