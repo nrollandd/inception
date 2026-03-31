@@ -1,6 +1,7 @@
 secrets/
 
 srcs/.env
+.env
 
 /home/*/data/
 
