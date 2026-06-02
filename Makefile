@@ -4,8 +4,7 @@ NAME = inception
 
 OBJS_D := ./obj
 
-SRC = main.cpp	\
-	Span.cpp
+SRC = 
 
 SUCCESS_MSG = @echo "\033[32mYAAAA\033[0m"
 
