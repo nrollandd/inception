@@ -4,6 +4,8 @@ secrets:
     file: ../secrets/db_root_password.txt
   db_password:
     file: ../secrets/db_password.txt
+  credentials:
+    file: ../secrets/credentials.txt
 
 volumes:
   mariadb_data:
@@ -12,6 +14,12 @@ volumes:
       type: none
       o: bind
       device: /home/nrolland/data/mariadb
+  wordpress_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/nrolland/data/wordpress
 
 networks:
   inception:
@@ -31,3 +39,20 @@ services:
     secrets:
       - db_root_password
       - db_password
+  
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - wordpress_data:/var/www/html
+    networks:
+      - inception
+    depends_on:
+      - mariadb
+    secrets:
+      - db_password
+      - credentials
+
