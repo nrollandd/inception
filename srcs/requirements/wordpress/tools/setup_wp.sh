@@ -11,7 +11,7 @@ if ! wp core is-installed --allow-root 2>/dev/null; then
         --allow-root --path=/var/www/html
 
     wp config create \
-        --dbname=${MYSQL_DATABASE} --dbuser=${MYSQL_USER} --dbpass=${cat /run/secrets/db_password} \
+        --dbname=${MYSQL_DATABASE} --dbuser=${MYSQL_USER} --dbpass=$(cat /run/secrets/db_password) \
         --dbhost=mariadb --path=/var/www/html --allow-root
 
     wp core install \
