@@ -1,14 +1,17 @@
-setup:
-	./setup.sh
-	docker compose -f srcs/docker-compose.yml
-
 up:
 	./setup.sh
 	docker compose -f srcs/docker-compose.yml up --build
 
 down:
-	./setup.sh
 	docker compose -f srcs/docker-compose.yml down
 
+clean:
+	docker compose -f srcs/docker-compose.yml down -v
 
-.PHONY: setup up down
+fclean:
+	sudo rm -rf /home/nrolland/data/wordpress/*
+	sudo rm -rf /home/nrolland/data/mariadb/*
+
+re: fclean clean up
+
+.PHONY: up down fclean re clean
