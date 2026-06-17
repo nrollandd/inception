@@ -3,9 +3,7 @@
 DB_ROOT_PASS=$(cat /run/secrets/db_root_password)
 DB_PASS=$(cat /run/secrets/db_password)
 
-if [ ! -d "/var/lib/mysql/mysql" ];
-then
-    echo "first init"
+if [ ! -d "/var/lib/mysql/mysql" ]; then
     mysql_install_db --user=mysql --datadir=/var/lib/mysql
     mysqld --user=mysql --bootstrap << EOF
 
@@ -24,8 +22,7 @@ GRANT ALL PRIVILEGES ON ${MYSQL_DATABASE}.* TO '${MYSQL_USER}'@'%';
 FLUSH  PRIVILEGES;
 
 EOF
-    echo ">>> Init finish"
+
 fi
-    echo "MARIADB"
 
 exec mysqld --user=mysql

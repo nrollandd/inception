@@ -7,12 +7,11 @@ done
 cd /var/www/html
 
 if ! wp core is-installed --allow-root 2>/dev/null; then
-    wp core download \
-        --allow-root --path=/var/www/html
+    wp core download --allow-root
 
     wp config create \
         --dbname=${MYSQL_DATABASE} --dbuser=${MYSQL_USER} --dbpass=$(cat /run/secrets/db_password) \
-        --dbhost=mariadb --path=/var/www/html --allow-root
+        --dbhost=mariadb --allow-root
 
     wp core install \
         --url=https://${DOMAIN_NAME} --title="inception" --admin_user=$WP_ADMIN_USER \
