@@ -1,3 +1,5 @@
+all: up
+
 up:
 	./setup.sh
 	docker compose -f srcs/docker-compose.yml up --build
@@ -14,4 +16,4 @@ fclean:
 
 re: fclean clean up
 
-.PHONY: up down fclean re clean
+.PHONY: up down fclean re clean all
