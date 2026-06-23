@@ -13,7 +13,8 @@ clean:
 fclean:
 	sudo rm -rf /home/nrolland/data/wordpress/*
 	sudo rm -rf /home/nrolland/data/mariadb/*
+	docker compose -f srcs/docker-compose.yml down -v
 
-re: fclean clean up
+re: fclean up
 
 .PHONY: up down fclean re clean all
